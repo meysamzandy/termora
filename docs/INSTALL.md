@@ -4,10 +4,24 @@ TERMORA is a desktop terminal workspace for coding agents. It keeps terminal
 sessions alive in the background, supports Persian and Arabic text fallback,
 and provides terminal selection, copy, paste, and a right-click menu.
 
-## Install a release
+## Install
 
-Release packages will be published from the TERMORA repository. Until then,
-build and install TERMORA on Ubuntu with the commands below.
+Linux and macOS:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/meysamzandy/termora/master/install.sh | bash
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/meysamzandy/termora/master/install.ps1 | iex
+```
+
+The installer places the `termora` command on your PATH. Run `termora` or
+launch TERMORA from your desktop application menu.
+
+## Ubuntu manual installation
 
 ## Build from source
 
