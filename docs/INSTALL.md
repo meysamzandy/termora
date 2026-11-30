@@ -1,55 +1,60 @@
 # TERMORA installation and first use
 
 TERMORA is a desktop terminal workspace for coding agents. It keeps terminal
-sessions alive through the companion `herdr-core` runtime, supports Persian and
-Arabic text fallback, and provides terminal selection, copy, paste, and a
-right-click menu.
+sessions alive in the background, supports Persian and Arabic text fallback,
+and provides terminal selection, copy, paste, and a right-click menu.
 
 ## Install a release
 
-Release packages will be published from the TERMORA repository. Choose the
-package for your system, launch TERMORA, then open a terminal from the `+`
-button.
-
-The runtime can also be installed separately for servers:
-
-```sh
-curl -fsSL https://releases.herdr.dev/core/install.sh | sh
-```
+Release packages will be published from the TERMORA repository. Until then,
+build and install TERMORA on Ubuntu with the commands below.
 
 ## Build from source
 
-Install Rust, Zig, Bun, and the platform development libraries required by
-GPUI. Then clone with submodules:
+Install the build tools and Linux desktop libraries:
+
+```sh
+sudo apt update
+sudo apt install -y build-essential pkg-config clang libclang-dev \
+  libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
+  libfontconfig1-dev libfreetype6-dev libssl-dev git curl zig
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+```
+
+Clone TERMORA with its required submodules and install the `termora` command:
 
 ```sh
 git clone --recurse-submodules https://github.com/meysamzandy/termora.git
 cd termora
-cargo run --release
+cargo install --path . --bin termora --locked
 ```
 
-`cargo run --release -- --help` lists the command-line controls. The bundled
-core is installed separately by the release packaging scripts.
+Start the graphical app from a terminal:
+
+```sh
+termora
+```
+
+You can also launch **TERMORA** from your desktop application menu after
+running `scripts/install-linux`.
 
 ## Everyday use
 
 - Click `+` to create a terminal or start an installed coding agent.
 - Drag across terminal output to select text.
-- Use **Ctrl/Cmd+Shift+C** to copy and **Ctrl/Cmd+Shift+V** to paste.
 - Right-click a terminal for **Copy**, **Paste**, pane actions, and agent menu
-  options. The menu shows the active shortcut for each action.
-- Use **Ctrl/Cmd+Shift+F** to search terminal scrollback.
+  options.
 - Persian and Arabic text uses system fallback fonts such as Noto Sans Arabic
   when the configured monospace font does not contain those glyphs.
 
 ## Settings
 
-Settings are stored under `~/.config/herdr-app` for compatibility with the
-runtime. You can choose the terminal font, size, line height, colors, opacity,
-and key bindings. Existing Herdr layouts remain readable while you migrate.
+Settings are stored under `~/.config/termora`. You can choose the terminal
+font, size, line height, colors, opacity, and key bindings.
 
 ## Troubleshooting
 
-If terminals do not start, run `hc ls` and `hc server status` to check the
-runtime. If Persian glyphs are missing on Linux, install a font package that
+If terminals do not start, restart TERMORA and check the terminal error shown
+in the window. If Persian glyphs are missing on Linux, install a font package that
 includes **Noto Sans Arabic** or **Noto Naskh Arabic**, then restart TERMORA.
