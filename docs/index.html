@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TERMORA — terminal workspace</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101421;--card:#171b2e;--gold:#ffd166;--cyan:#8bd3dd;--text:#f5f1e8;--muted:#b8bfd0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#304b68 0,#101421 48%);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+    main{max-width:980px;margin:auto;padding:72px 24px 96px}header{display:flex;gap:24px;align-items:center;margin-bottom:56px}header img{width:92px;height:92px}h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:0;letter-spacing:.04em}h2{margin-top:52px;color:var(--gold)}p{color:var(--muted);max-width:720px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid #33405a;border-radius:16px;padding:20px}.card strong{color:var(--cyan)}code{background:#0b0e18;border-radius:6px;padding:2px 6px}pre{overflow:auto;background:#0b0e18;border:1px solid #33405a;border-radius:12px;padding:18px;color:var(--gold)}a{color:var(--cyan)}footer{margin-top:56px;color:var(--muted);font-size:14px}
+  </style>
+</head>
+<body><main>
+  <header><img src="../assets/icons/termora.svg" alt="TERMORA icon"><div><h1>TERMORA</h1><p>A calm terminal workspace for coding agents, with durable sessions and Persian-friendly rendering.</p></div></header>
+  <section class="grid"><div class="card"><strong>Durable sessions</strong><br>Agents keep running through window closes and reconnects.</div><div class="card"><strong>Persian ready</strong><br>Arabic-script font fallback keeps Persian output legible.</div><div class="card"><strong>Clipboard first</strong><br>Keyboard shortcuts and a right-click Copy/Paste menu are built in.</div></section>
+  <h2>Install</h2><p>Download a release package, or build from source:</p>
+  <pre>git clone --recurse-submodules https://github.com/meysamzandy/termora.git
+cd termora
+cargo run --release</pre>
+  <p>Read the complete <a href="INSTALL.md">installation and usage guide</a>.</p>
+  <h2>Shortcuts</h2><p><code>Ctrl/Cmd+Shift+C</code> copies a selection. <code>Ctrl/Cmd+Shift+V</code> pastes. Right-click a terminal for the same actions and pane controls.</p>
+  <footer>TERMORA is open source. Internal Herdr runtime compatibility is retained while the public product name is TERMORA.</footer>
+</main></body></html>

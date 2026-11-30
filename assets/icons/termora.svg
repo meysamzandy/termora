@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">TERMORA</title>
+  <desc id="desc">A warm terminal window with a Persian inspired sunrise mark.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171b2e"/><stop offset="1" stop-color="#304b68"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#f08a5d"/>
+    </linearGradient>
+  </defs>
+  <rect x="48" y="48" width="928" height="928" rx="220" fill="url(#bg)"/>
+  <path d="M218 286h588a64 64 0 0 1 64 64v324a64 64 0 0 1-64 64H218a64 64 0 0 1-64-64V350a64 64 0 0 1 64-64Z" fill="#101421" stroke="#6d7891" stroke-width="18"/>
+  <circle cx="220" cy="388" r="16" fill="#f08a5d"/><circle cx="270" cy="388" r="16" fill="#ffd166"/><circle cx="320" cy="388" r="16" fill="#8bd3dd"/>
+  <path d="M260 520l90 70-90 70M390 660h174" fill="none" stroke="url(#sun)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M666 520c-48 20-72 60-72 120s24 100 72 120" fill="none" stroke="#8bd3dd" stroke-width="20" stroke-linecap="round" opacity=".9"/>
+  <path d="M216 832h592" stroke="#f6bd60" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+</svg>
