@@ -10,17 +10,21 @@ case "$(uname -s)" in
   *) echo "TERMORA install.sh supports Linux and macOS. Use install.ps1 on Windows." >&2; exit 1 ;;
 esac
 
+# Make an existing rustup installation available even when this shell was
+# started before ~/.cargo/bin was added to PATH.
+[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+
 command -v git >/dev/null 2>&1 || { echo "Please install Git, then run this command again." >&2; exit 1; }
 if ! command -v cargo >/dev/null 2>&1; then
   echo "Installing Rust..."
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal -q
   source "$HOME/.cargo/env"
 fi
 if ! command -v zig >/dev/null 2>&1; then
   if [[ "$os" == macos ]] && command -v brew >/dev/null 2>&1; then
     brew install zig
   elif [[ "$os" == linux ]] && command -v sudo >/dev/null 2>&1; then
-    if ! sudo apt-get install -y zig; then
+    if ! sudo apt-get install -y zig >/dev/null 2>&1; then
       zig_version=0.14.1
       zig_arch=$(uname -m)
       case "$zig_arch" in
@@ -44,9 +48,10 @@ if ! command -v zig >/dev/null 2>&1; then
   fi
 fi
 if [[ "$os" == linux ]] && command -v sudo >/dev/null 2>&1; then
+  echo "Installing Linux build libraries..."
   sudo apt-get install -y build-essential pkg-config clang libclang-dev \
     libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
-    libfontconfig1-dev libfreetype6-dev libssl-dev
+    libfontconfig1-dev libfreetype6-dev libssl-dev >/dev/null 2>&1
 fi
 
 work="${TMPDIR:-/tmp}/termora-install-$$"
