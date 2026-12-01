@@ -10,18 +10,27 @@ case "$(uname -s)" in
   *) echo "TERMORA install.sh supports Linux and macOS. Use install.ps1 on Windows." >&2; exit 1 ;;
 esac
 
-missing=()
-for tool in git curl cargo zig; do
-  command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
-done
-if ((${#missing[@]})); then
-  echo "TERMORA needs: ${missing[*]}" >&2
-  if [[ "$os" == linux ]]; then
-    echo "Install them and the Linux development libraries from docs/INSTALL.md, then run again." >&2
+command -v git >/dev/null 2>&1 || { echo "Please install Git, then run this command again." >&2; exit 1; }
+if ! command -v cargo >/dev/null 2>&1; then
+  echo "Installing Rust..."
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+  source "$HOME/.cargo/env"
+fi
+if ! command -v zig >/dev/null 2>&1; then
+  if [[ "$os" == macos ]] && command -v brew >/dev/null 2>&1; then
+    brew install zig
+  elif [[ "$os" == linux ]] && command -v sudo >/dev/null 2>&1; then
+    sudo apt-get update
+    sudo apt-get install -y zig
   else
-    echo "Install Rust and Zig (and Git), then run again." >&2
+    echo "TERMORA needs Zig. Install it from https://ziglang.org/download/ and run this again." >&2
+    exit 1
   fi
-  exit 1
+fi
+if [[ "$os" == linux ]] && command -v sudo >/dev/null 2>&1; then
+  sudo apt-get install -y build-essential pkg-config clang libclang-dev \
+    libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
+    libfontconfig1-dev libfreetype6-dev libssl-dev
 fi
 
 work="${TMPDIR:-/tmp}/termora-install-$$"
