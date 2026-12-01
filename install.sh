@@ -25,7 +25,7 @@ if ! command -v zig >/dev/null 2>&1; then
     brew install zig
   elif [[ "$os" == linux ]] && command -v sudo >/dev/null 2>&1; then
     if ! sudo apt-get install -y zig >/dev/null 2>&1; then
-      zig_version=0.14.1
+      zig_version=0.17.1
       zig_arch=$(uname -m)
       case "$zig_arch" in
         x86_64) zig_arch=x86_64 ;;
@@ -34,7 +34,7 @@ if ! command -v zig >/dev/null 2>&1; then
       esac
       zig_dir="$HOME/.local/opt/zig-$zig_version"
       mkdir -p "$HOME/.local/bin"
-      curl -fL "https://ziglang.org/download/$zig_version/zig-linux-$zig_arch-$zig_version.tar.xz" -o "${TMPDIR:-/tmp}/zig.tar.xz"
+      curl -fL "https://ziglang.org/download/$zig_version/zig-$zig_arch-linux-$zig_version.tar.xz" -o "${TMPDIR:-/tmp}/zig.tar.xz"
       rm -rf "$zig_dir"
       mkdir -p "$zig_dir"
       tar -xJf "${TMPDIR:-/tmp}/zig.tar.xz" --strip-components=1 -C "$zig_dir"
