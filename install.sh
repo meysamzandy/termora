@@ -25,7 +25,7 @@ if ! command -v zig >/dev/null 2>&1; then
     brew install zig
   elif [[ "$os" == linux ]] && command -v sudo >/dev/null 2>&1; then
     if ! sudo apt-get install -y zig >/dev/null 2>&1; then
-      zig_version=0.16.0
+      zig_version=0.14.1
       zig_arch=$(uname -m)
       case "$zig_arch" in
         x86_64) zig_arch=x86_64 ;;
