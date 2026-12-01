@@ -13,14 +13,13 @@ esac
 command -v git >/dev/null 2>&1 || { echo "Please install Git, then run this command again." >&2; exit 1; }
 if ! command -v cargo >/dev/null 2>&1; then
   echo "Installing Rust..."
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
   source "$HOME/.cargo/env"
 fi
 if ! command -v zig >/dev/null 2>&1; then
   if [[ "$os" == macos ]] && command -v brew >/dev/null 2>&1; then
     brew install zig
   elif [[ "$os" == linux ]] && command -v sudo >/dev/null 2>&1; then
-    sudo apt-get update
     sudo apt-get install -y zig
   else
     echo "TERMORA needs Zig. Install it from https://ziglang.org/download/ and run this again." >&2
