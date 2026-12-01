@@ -62,9 +62,7 @@ git clone --depth 1 --recurse-submodules https://github.com/meysamzandy/termora.
 if [[ "$os" == linux ]]; then
   data="${XDG_DATA_HOME:-$HOME/.local/share}"
   mkdir -p "$data/applications" "$data/icons/hicolor/scalable/apps"
-  curl -fsSL --retry 5 --retry-all-errors \
-    https://raw.githubusercontent.com/meysamzandy/termora/master/assets/icons/termora.svg \
-    -o "$data/icons/hicolor/scalable/apps/termora.svg" || true
+  cp "$work/assets/icons/termora.svg" "$data/icons/hicolor/scalable/apps/termora.svg"
   cat > "$data/applications/termora.desktop" <<EOF
 [Desktop Entry]
 Type=Application
