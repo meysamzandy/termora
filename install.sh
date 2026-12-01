@@ -20,7 +20,24 @@ if ! command -v zig >/dev/null 2>&1; then
   if [[ "$os" == macos ]] && command -v brew >/dev/null 2>&1; then
     brew install zig
   elif [[ "$os" == linux ]] && command -v sudo >/dev/null 2>&1; then
-    sudo apt-get install -y zig
+    if ! sudo apt-get install -y zig; then
+      zig_version=0.14.1
+      zig_arch=$(uname -m)
+      case "$zig_arch" in
+        x86_64) zig_arch=x86_64 ;;
+        aarch64|arm64) zig_arch=aarch64 ;;
+        *) echo "Unsupported Linux CPU for Zig: $zig_arch" >&2; exit 1 ;;
+      esac
+      zig_dir="$HOME/.local/opt/zig-$zig_version"
+      mkdir -p "$HOME/.local/bin"
+      curl -fL "https://ziglang.org/download/$zig_version/zig-linux-$zig_arch-$zig_version.tar.xz" -o "${TMPDIR:-/tmp}/zig.tar.xz"
+      rm -rf "$zig_dir"
+      mkdir -p "$zig_dir"
+      tar -xJf "${TMPDIR:-/tmp}/zig.tar.xz" --strip-components=1 -C "$zig_dir"
+      ln -sfn "$zig_dir/zig" "$HOME/.local/bin/zig"
+      export PATH="$HOME/.local/bin:$PATH"
+      rm -f "${TMPDIR:-/tmp}/zig.tar.xz"
+    fi
   else
     echo "TERMORA needs Zig. Install it from https://ziglang.org/download/ and run this again." >&2
     exit 1
